@@ -590,6 +590,7 @@ function openMap(){
   big.on('load',()=>{
     restyle(big); document.querySelectorAll('#bigmap .maplibregl-compact-show').forEach(e=>e.classList.remove('maplibregl-compact-show'));
     for(const p of PLACES) new maplibregl.Marker({element:pinEl(p),anchor:'bottom'}).setLngLat(p.at).addTo(big);
+    const b=new maplibregl.LngLatBounds(); PLACES.forEach(p=>b.extend(p.at)); big.fitBounds(b,{padding:{top:130,bottom:90,left:50,right:50},pitch:50,bearing:-18,duration:0});
     const me=document.createElement('div'); me.className='me'; new maplibregl.Marker({element:me}).setLngLat([46.6545,24.7570]).addTo(big);
   });
 }
