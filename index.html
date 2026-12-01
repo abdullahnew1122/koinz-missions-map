@@ -48,6 +48,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .toast{position:absolute;left:50%;top:64px;transform:translate(-50%,10px);background:var(--ink);color:#fff;font:700 14px Cairo;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* splash */
+#splash{background:#FF9000;align-items:center;justify-content:center}
+#splash img{width:52%;max-width:240px;opacity:0;transform:scale(.88);transition:opacity .45s ease,transform .7s cubic-bezier(.2,1.2,.4,1)}
+#splash.go img{opacity:1;transform:none}
+#splash .skip{position:absolute;top:58px;right:22px;background:none;border:0;color:#fff;font:600 17px Poppins;padding:8px;cursor:pointer}
 /* lock screen */
 #lock{background:linear-gradient(180deg,#FFB36B 0%,#FF8A3D 45%,#5A1E12 100%);color:#fff;align-items:center}
 #lock .sb{width:100%}
@@ -226,6 +231,12 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
 </div></div>
 
 <div class="stage"><div class="device"><div id="app">
+
+  <!-- SPLASH (app launch from notification) -->
+  <section class="scr" id="splash">
+    <button class="skip" id="skipIntro" dir="ltr">Skip intro</button>
+    <img src="assets/koinz-wordmark.png" alt="Koinz">
+  </section>
 
   <!-- LOCK SCREEN -->
   <section class="scr" id="lock">
@@ -468,7 +479,10 @@ function startLock(){
   setTimeout(()=>{ if(unlocked()) setTimeout(dropNotif,1200); else $('hint').hidden=false; },150);
 }
 $('lock').addEventListener('pointerdown',e=>{ if(e.target.closest('#notif')) return; const a=ac(); if(a) a.resume(); if(!notifShown) setTimeout(dropNotif,700); });
-$('notif').addEventListener('click',()=>{ ac()&&AC.resume(); show('home','zoom'); setTimeout(()=>{ $('popup').classList.add('on'); SFX.chime(); },350); });
+let splashT=null;
+function openApp(){ if(!splashT) return; clearTimeout(splashT); splashT=null; $('splash').classList.remove('go'); show('home','enter'); setTimeout(()=>{ $('popup').classList.add('on'); SFX.chime(); },350); }
+$('notif').addEventListener('click',()=>{ ac()&&AC.resume(); show('splash','zoom'); requestAnimationFrame(()=>requestAnimationFrame(()=>$('splash').classList.add('go'))); splashT=setTimeout(openApp,2200); });
+$('skipIntro').addEventListener('click',e=>{ e.stopPropagation(); openApp(); });
 
 /* ---------------- home ---------------- */
 scene($('popScene'),'sad');
