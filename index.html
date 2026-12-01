@@ -185,6 +185,10 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
 .pin .tp{width:0;height:0;border:8px solid transparent;border-bottom:0;border-top:10px solid #fff;margin-top:-2px}
 .pin .nm{margin-top:4px;font:700 11px Cairo;background:#fff;border-radius:999px;padding:1px 8px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .pin.used .kb{opacity:.35;animation:none}
+.mbtns{position:absolute;left:14px;bottom:40px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.mbtns button{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.2);display:grid;place-items:center}
+.mbtns button:active{transform:scale(.94)}
+.you{width:18px;height:18px;border-radius:50%;background:#2F80ED;border:3px solid #fff;box-shadow:0 0 0 8px rgba(47,128,237,.25)}
 .me{width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--or) url(assets/k.jpg) center/cover;box-shadow:0 0 0 6px rgba(255,162,80,.35)}
 .msheet{position:absolute;left:0;right:0;bottom:0;z-index:4;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px 30px;box-shadow:0 -8px 24px rgba(0,0,0,.15);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,0,0,1)}
 .msheet.open{transform:none}
@@ -355,6 +359,10 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
         <button class="back" id="mapBack" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
+    <div class="mbtns">
+      <button id="mLocate" aria-label="موقعي الحالي"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#1C1C1E"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      <button id="mHome" aria-label="ارجع للمروج"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    </div>
     <div class="msheet" id="msheet">
       <div class="r"><div class="lg" id="msLogo"></div><div><b id="msName"></b><span id="msSub">اطلب من هنا وخذ مفتاح</span></div></div>
       <button class="btn" id="msOrder">اطلب من هنا</button>
@@ -451,7 +459,8 @@ function onHome(){
 $('popup').addEventListener('click',e=>{ if(e.target===$('popup')) $('popup').classList.remove('on'); });
 $('seeMission').addEventListener('click',()=>{ $('popup').classList.remove('on'); show('intro'); });
 $('startMission').addEventListener('click',()=>{ S.started=true; show('home'); toast('للتجربة: اضغط على K كل ما تطلب'); });
-$('peek').addEventListener('click',()=>{ if(!S.started){ S.started=true; } addKey(); });
+$('peek').addEventListener('click',()=>{ if(!S.started){ openPopup(); return; } addKey(); });
+function openPopup(){ if(current!=='home') show('home'); $('popup').classList.add('on'); SFX.chime(); }
 $('mapcard').addEventListener('click',()=>show('map'));
 
 /* ---------------- progress ---------------- */
@@ -468,6 +477,7 @@ function renderProgress(){
 }
 function addKey(){
   if(S.done||S.busy) return;
+  if(!S.started){ openPopup(); return; }
   if(S.keys>=3) return;
   justGot=S.keys; S.keys++;
   updateMapKeys();
@@ -559,6 +569,7 @@ function restyle(map){
   }
 }
 let mini=null, big=null; const used=new Set();
+try{ if(window.maplibregl && maplibregl.getRTLTextPluginStatus()==='unavailable') maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js',false); }catch(e){}
 function initMini(){
   if(mini||!window.maplibregl) return;
   mini=new maplibregl.Map({container:'mini',style:'https://tiles.openfreemap.org/styles/liberty',center:CENTER,zoom:14.6,pitch:45,bearing:-18,interactive:false,attributionControl:{compact:true}});
@@ -577,10 +588,12 @@ function openSheet(p){
   const was=used.has(p.id);
   $('msSub').textContent=S.done?'خلصت المهمة، K تحرر':(was?'أخذت مفتاح من هنا':'اطلب من هنا وخذ مفتاح');
   $('msOrder').style.display=(S.done||was)?'none':'flex';
+  $('msOrder').textContent=S.started?'اطلب من هنا':'ابدأ المهمة أول';
+  if(!S.started&&!S.done) $('msSub').textContent='ابدأ المهمة عشان تجمع المفاتيح';
   $('msheet').classList.add('open');
 }
 $('msClose').addEventListener('click',()=>$('msheet').classList.remove('open'));
-$('msOrder').addEventListener('click',()=>{ if(!sheetPlace) return; used.add(sheetPlace.id); $('pin-'+sheetPlace.id)?.classList.add('used'); $('msheet').classList.remove('open'); S.started=true; addKey(); });
+$('msOrder').addEventListener('click',()=>{ if(!sheetPlace) return; $('msheet').classList.remove('open'); if(!S.started){ show('intro'); return; } used.add(sheetPlace.id); $('pin-'+sheetPlace.id)?.classList.add('used'); addKey(); });
 function updateMapKeys(){ $('mKeys').textContent=S.done?'K تحرر · خلصت المهمة':`كل مكان عليه مفتاح · ${S.keys} من 3`; }
 function openMap(){
   updateMapKeys(); $('msheet').classList.remove('open');
@@ -590,10 +603,21 @@ function openMap(){
   big.on('load',()=>{
     restyle(big); document.querySelectorAll('#bigmap .maplibregl-compact-show').forEach(e=>e.classList.remove('maplibregl-compact-show'));
     for(const p of PLACES) new maplibregl.Marker({element:pinEl(p),anchor:'bottom'}).setLngLat(p.at).addTo(big);
-    const b=new maplibregl.LngLatBounds(); PLACES.forEach(p=>b.extend(p.at)); big.fitBounds(b,{padding:{top:130,bottom:90,left:50,right:50},pitch:50,bearing:-18,duration:0});
+    fitHome(0);
     const me=document.createElement('div'); me.className='me'; new maplibregl.Marker({element:me}).setLngLat([46.6545,24.7570]).addTo(big);
   });
 }
+function fitHome(d=900){ if(!big) return; const b=new maplibregl.LngLatBounds(); PLACES.forEach(p=>b.extend(p.at)); big.fitBounds(b,{padding:{top:130,bottom:90,left:70,right:50},pitch:50,bearing:-18,duration:d}); }
+let youMk=null;
+$('mHome').addEventListener('click',()=>fitHome());
+$('mLocate').addEventListener('click',()=>{
+  if(!navigator.geolocation){ toast('الموقع مو متاح في هذا المتصفح'); return; }
+  toast('نحدد موقعك…');
+  navigator.geolocation.getCurrentPosition(pos=>{ const at=[pos.coords.longitude,pos.coords.latitude];
+    if(!youMk){ const el=document.createElement('div'); el.className='you'; youMk=new maplibregl.Marker({element:el}).setLngLat(at).addTo(big); } else youMk.setLngLat(at);
+    big.flyTo({center:at,zoom:15.5,pitch:50,duration:1400}); toast('هذا موقعك الحالي'); },
+  ()=>toast('ما قدرنا نوصل لموقعك، اسمح بالوصول للموقع'),{enableHighAccuracy:true,timeout:10000});
+});
 $('mapBack').addEventListener('click',()=>show(S.busy?'release':'home'));
 
 /* ---------------- boot ---------------- */
@@ -602,8 +626,8 @@ const flow=new URLSearchParams(location.search).get('flow');
 function boot(){
   reset();
   if(flow==='story') startLock();
-  else if(flow==='home'){ S.started=true; show('home',null); toast('اضغط على K كل ما تطلب، أو افتح الخريطة'); }
-  else if(flow==='map'){ S.started=true; show('map',null); }
+  else if(flow==='home'){ show('home',null); toast('اضغط على K المحبوس'); }
+  else if(flow==='map'){ show('map',null); }
   else { $('land').classList.add('on'); }
 }
 $('restart').addEventListener('click',()=>{ ac()&&AC.resume(); boot(); });
