@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koinz Missions — Al Muruj live map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+  :root{--orange:#FFA250;--orange-t:#FF9C49;--green:#38C173;--ink:#1C1C1E;--body:#5C5C60;--surface:#F3F2F8}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#1b1b1b}
+  #map{position:fixed;inset:0}
+  .card{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(380px,calc(100% - 32px));background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:5}
+  .row{display:flex;align-items:center;gap:8px}
+  .title{font-weight:600;font-size:15px;flex:1}
+  .timer{font-weight:600;font-size:12px;color:var(--orange-t);white-space:nowrap}
+  .bar{height:8px;border-radius:4px;background:var(--surface);margin:10px 0 8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:4px;transition:width .6s cubic-bezier(.2,0,0,1)}
+  .meta{font-size:13px;color:var(--body);flex:1}.reward{font-size:13px;font-weight:600;white-space:nowrap}
+  .controls{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(520px,calc(100% - 24px));z-index:5}
+  button{font:600 15px Poppins,sans-serif;border:0;border-radius:12px;padding:12px 16px;min-height:48px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  button.primary{background:var(--orange);color:#fff}
+  button.restart{background:var(--ink);color:#fff}
+  button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .player{width:54px;height:54px;border-radius:50%;border:3px solid #fff;background-size:cover;box-shadow:0 0 0 6px rgba(255,162,80,.35),0 6px 14px rgba(0,0,0,.3);position:relative}
+  .player::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--orange);animation:pulse 1.8s infinite}
+  @keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.4);opacity:0}}
+  .pin{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+  .pin .logo{width:50px;height:50px;border-radius:50%;border:4px solid #fff;background-size:cover;background-position:center;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+  .pin .tip{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid #fff;margin-top:-2px}
+  .pin .name{margin-top:4px;font-size:11px;font-weight:600;background:#fff;border-radius:999px;padding:2px 8px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .pin.done .logo{border-color:var(--green)}.pin.done .tip{border-top-color:var(--green)}
+  .pin.done .name::before{content:"✓ ";color:var(--green)}
+  .crate{width:46px;height:46px;border-radius:12px;background:var(--orange);border:3px solid #fff;display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 6px 14px rgba(0,0,0,.3);animation:drop 1.2s cubic-bezier(.2,0,0,1)}
+  .crate::before{content:"";position:absolute;width:70px;height:34px;top:-60px;left:-12px;border-radius:70px 70px 8px 8px;background:#fff;opacity:.95;animation:chute 1.2s forwards}
+  @keyframes drop{from{transform:translateY(-220px)}to{transform:translateY(0)}}
+  @keyframes chute{80%{opacity:.95}to{opacity:0}}
+  .toast{position:fixed;left:50%;top:150px;transform:translateX(-50%) translateY(-10px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:6;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .sheet{position:fixed;inset:auto 0 0 0;background:#fff;border-radius:24px 24px 0 0;padding:24px;z-index:7;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,0,0,1);text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.15)}
+  .sheet.open{transform:none}
+  .sheet h2{font-size:22px;margin:8px 0 4px}.sheet p{color:var(--body);margin:0 0 16px}
+  .sheet .k{width:72px;height:72px;border-radius:50%;margin:0 auto;background-size:cover}
+  .note{position:fixed;right:8px;bottom:84px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:8px;z-index:4}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Map of Al Muruj, Riyadh"></div>
+
+<div class="card" role="status">
+  <div class="row"><div class="title">Explorer: Try 3 new cafés</div><div class="timer" id="timer">2d 14h left</div></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="row"><div class="meta" id="count">0 of 3 visited</div><div class="reward">Free coffee + 50 pts</div></div>
+</div>
+
+<div class="controls">
+  <button class="primary" id="walk">Simulate walk</button>
+  <button class="restart" id="restart">↺ Restart mission</button>
+  <button id="gps">Use my GPS</button>
+  <button id="view">2D view</button>
+  <button id="center">Recenter</button>
+</div>
+<div class="note">Demo · Al Muruj, Riyadh · café pins are sample positions</div>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="k" id="sheetK"></div>
+  <h2 id="sheetTitle">Mission complete!</h2>
+  <p>You discovered 3 new cafés in Al Muruj. Your free coffee and 50 points are in your wallet.</p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="primary" id="claim">Claim reward</button><button id="again">Play again</button></div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const A = {"tazaj": "data:image/jpeg;base64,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", "herfy": "data:image/jpeg;base64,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", "kudu": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDmaKKK9Y4zb03Q4dQs1nS8ZT0ZfLztPp1q1/wiy/8AP63/AH6/+vWdoF/9ivgkjYhmwrex7H/PrXZ18vmWLxmFrOKn7r1Wi/y6Hq4WjQqwu1r13Od/4RZf+f1v+/X/ANeoL3w/DZ2klxJettQdPLHJ7DrXU1yXiW/+0XQtYz+7hPze7/8A1un51OAxmNxVZQ59N3otvuHiKNClC/Lr8zFooor6o8kKKKKACuy8P3/2yy8uRszQ4Vs9x2P9PwrjataZeNYXqTrkr0ceqnr/AI1wZlhPrVFxXxLVf15nRhq3sp36dTrtZvxYWLOp/ev8sY9/X8K4cnJyTk+pq/rN/wDb75nQnyU+WP6ev41ngg9CD+NRleD+rUfe+J6v/IrF1vaz02QtFFFekcoUUUUAdLD4Qnl0dbwXOLh4PPWHyjtK4zgv0De3/wCuoH8OxNYSyWeqQXV3BGss0EY4Cn0buams9fWw0I21s1/NezQmMLM37mIHPKDvxUB1DT7HR5bPR7e6NxeRBZpph0UdQgHbrz+tY3nc0901F8IHT5ILqYvfLBIpurdIG5B/uf3wDjI9jWjq+lLqtnJDA0cBTMqZ014enYuelY174kki0kW2mTaoTIVaS7uWOR/soegHv/OsWbVtWuIjDNf3kiOvKF2IYfTuKlQnLVsfNFaFAcjNFFFdBkFHaiigD0G+/wBB8M2+rWkYe9SwigDEg+QjZy4H6fh9aith/wATrReP+YN/7KawovEzR3Ns7WivBHZCzmhL8TLzz046/wA6dB4n8myiU6fE19BAbaG6Ln5Yz6r3Irm9nK2xrzI6G3uZmfSdMZg1nPo+6SIqCCQvWobYf8TnQv8AsCn/ANBrHXxTFHZ24j0xfttvai1S4aUkKuME7cUy38T+TYwobCN763tzbQ3Rc/KnTle5o9nLsHMjnR0FLR2orpMj/9k=", "rom": "data:image/jpeg;base64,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", "k": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCABAAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDUooor4s+mCinIjyNtjRnPooyaQgqSGBBHBB7U7O1wuJRSgEkADJPAA70MrI211Kt6MMGiztcBKKKKQBRRRQB0nh5FFizgfMznJqn4jRVuInAwzKcn1x0q94f/AOQb/wADb+lWZ7Jbi8hmlwViBwvqa+jVH2uEjBdUjx/aqniZSfmVNF0/7PH58q/vXHAP8I/xqLxGYvIiBx5u/j1x3/pWxIxjjZ8FtoJwO9cddXEl1O00nVug9B6VnjZQw+H9lFb/ANXKwylWre0fQhooorwD1gooooA6bw//AMg3/gbVplgASTgDqaxdAu4VtWgkcK4YkbjjINR61qSuv2a3cEH/AFjD+VfS0sTClhYyb6fieLUoSqV3FLqbcUsc8SyRMGRhkEd65jWLT7LeEqMRyfMvt6irXh+82ObWQ4DHKZ9e4rW1CzW9tzGThhyjehqKiWNw947/AKlQbwtaz2OQoqSeGW3lMUyFGH6/So6+flFxdmeummroKKXB9KMH0qbDEopcH0owfSnqAAlWDAkEdDXR6ZqyXCrFcMEm6AngP/8AXrnMGkwa6cNiZ0JXjt2Ma1CNVWZ2s0MU67Zo1ce4qk2iWLHIRh7BjWHb6leW/CSll/uvyKuDX7jHMMZP416v13C1dai181c8/wCq4inpB6ep/9k="};
+const CENTER = [46.6560, 24.7560]; // Al Muruj district, Riyadh (approx.)
+const CAFES = [
+  {id:'tazaj', name:'Al Tazaj', img:A.tazaj, at:[46.6512, 24.7588]},
+  {id:'herfy', name:'Herfy', img:A.herfy, at:[46.6601, 24.7601]},
+  {id:'kudu',  name:'Kudu',  img:A.kudu,  at:[46.6585, 24.7522]},
+  {id:'rom',   name:'Al Romansiah', img:A.rom, at:[46.6528, 24.7531], bonus:true}
+];
+const MISSION = ['tazaj','herfy','kudu'];
+const GEOFENCE_M = 90;
+
+const map = new maplibregl.Map({
+  container:'map', style:'https://tiles.openfreemap.org/styles/liberty',
+  center:CENTER, zoom:15.6, pitch:58, bearing:-18, antialias:true
+});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'top-right');
+
+// ---- Game-like restyle of the real map ----
+function restyle(){
+  const st = map.getStyle(); if(!st) return;
+  for (const l of st.layers){
+    const id=l.id, sl=l['source-layer']||'';
+    try{
+      if(l.type==='background') map.setPaintProperty(id,'background-color','#F2DEB3');
+      else if(l.type==='fill' && /water/.test(id+sl)) map.setPaintProperty(id,'fill-color','#58C7D9');
+      else if(l.type==='fill' && /park|grass|wood|landcover|green|garden|pitch/.test(id)) map.setPaintProperty(id,'fill-color','#9BD67F');
+      else if(l.type==='fill' && /landuse|residential/.test(id)) map.setPaintProperty(id,'fill-color','#EBD3A3');
+      else if(l.type==='line' && sl==='transportation'){
+        const major=/motorway|trunk|primary/.test(id), casing=/casing/.test(id);
+        map.setPaintProperty(id,'line-color', casing ? '#E2B57A' : (major ? '#FFD9A8' : '#FFFFFF'));
+      }
+      else if(l.type==='fill-extrusion'){
+        map.setPaintProperty(id,'fill-extrusion-color',['interpolate',['linear'],['coalesce',['get','render_height'],8],0,'#F6E2C0',20,'#F2C98F',60,'#FFA250']);
+        map.setPaintProperty(id,'fill-extrusion-opacity',0.95);
+      }
+      else if(l.type==='fill' && /building/.test(id)) map.setPaintProperty(id,'fill-color','#E9C99A');
+      else if(l.type==='symbol' && /poi/.test(id)) map.setLayoutProperty(id,'visibility','none');
+    }catch(e){}
+  }
+  map.setLight({anchor:'map', color:'#fff3df', intensity:0.45, position:[1.3, 210, 45]});
+}
+
+// ---- helpers ----
+const R=6371000, rad=d=>d*Math.PI/180;
+function dist(a,b){const dl=rad(b[1]-a[1]),dn=rad(b[0]-a[0]);const h=Math.sin(dl/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function circle(c,m,n=64){const pts=[];for(let i=0;i<=n;i++){const t=2*Math.PI*i/n;const dx=m*Math.cos(t),dy=m*Math.sin(t);pts.push([c[0]+dx/(111320*Math.cos(rad(c[1]))),c[1]+dy/110540]);}return {type:'Feature',geometry:{type:'Polygon',coordinates:[pts]}};}
+const toastEl=document.getElementById('toast'); let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2600);}
+
+// ---- state ----
+const visited=new Set(); const crates=[]; const START=[46.6545,24.7570]; let player=null, trail=[], walking=null, gpsWatch=null, cachedPath=null;
+
+function updateCard(){
+  const n=MISSION.filter(id=>visited.has(id)).length;
+  document.getElementById('count').textContent=`${n} of 3 visited`;
+  document.getElementById('fill').style.width=(n/3*100)+'%';
+  if(n===3) setTimeout(()=>{ if(MISSION.every(id=>visited.has(id))) document.getElementById('sheet').classList.add('open'); },900);
+}
+
+function addPins(){
+  for(const c of CAFES){
+    const el=document.createElement('div'); el.className='pin'; el.id='pin-'+c.id;
+    el.innerHTML=`<div class="logo"></div><div class="tip"></div><div class="name"></div>`;
+    el.querySelector('.logo').style.backgroundImage=`url(${c.img})`;
+    el.querySelector('.name').textContent=c.bonus?c.name+' · bonus':c.name;
+    el.addEventListener('click',()=>toast(MISSION.includes(c.id)?`${c.name}: part of your Explorer mission`:`${c.name}: bonus café, +20 pts`));
+    new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(c.at).addTo(map);
+  }
+}
+
+function airdrop(at){
+  const el=document.createElement('div'); el.className='crate'; el.textContent='🎁';
+  const mk=new maplibregl.Marker({element:el,anchor:'bottom',offset:[38,-6]}).setLngLat(at).addTo(map); crates.push(mk);
+  el.addEventListener('click',()=>{toast('+15 pts collected');mk.remove();});
+}
+
+function moveTo(p){
+  if(!player){const el=document.createElement('div');el.className='player';el.style.backgroundImage=`url(${A.k})`;player=new maplibregl.Marker({element:el}).setLngLat(p).addTo(map);}
+  player.setLngLat(p);
+  trail.push(p); const src=map.getSource('trail'); if(src) src.setData({type:'Feature',geometry:{type:'LineString',coordinates:trail}});
+  for(const c of CAFES){
+    if(visited.has(c.id)) continue;
+    if(dist(p,c.at)<=GEOFENCE_M){
+      visited.add(c.id); document.getElementById('pin-'+c.id).classList.add('done');
+      if(MISSION.includes(c.id)){ airdrop(c.at); const n=MISSION.filter(id=>visited.has(id)).length; toast(n<3?`You reached ${c.name}! ${3-n} to go`:`${c.name} done, mission complete!`); updateCard(); }
+      else toast(`Bonus: ${c.name} +20 pts`);
+    }
+  }
+}
+
+// ---- simulated walk: real streets via OSRM demo, straight-line fallback ----
+async function route(points){
+  try{
+    const q=points.map(p=>p.join(',')).join(';');
+    const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${q}?overview=full&geometries=geojson`);
+    const j=await r.json(); if(j.routes&&j.routes[0]) return j.routes[0].geometry.coordinates;
+  }catch(e){}
+  return points;
+}
+function densify(line,step=6){const out=[];for(let i=0;i<line.length-1;i++){const a=line[i],b=line[i+1];const n=Math.max(1,Math.round(dist(a,b)/step));for(let k=0;k<n;k++)out.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}out.push(line[line.length-1]);return out;}
+async function simulate(){
+  stopGps(); if(walking){cancelAnimationFrame(walking);walking=null;document.getElementById('walk').textContent='Simulate walk';return;}
+  document.getElementById('walk').textContent='Stop walk';
+  if(!cachedPath) cachedPath=densify(await route([START,...MISSION.map(id=>CAFES.find(c=>c.id===id).at)]));
+  const path=cachedPath; let i=Math.max(0, path.findIndex(p=>dist(p,trail[trail.length-1]||START)<4)); let last=0;
+  const tick=t=>{ if(t-last>40){ moveTo(path[i]); if(i%20===0) map.easeTo({center:path[i],duration:600}); i++; last=t; }
+    if(i<path.length) walking=requestAnimationFrame(tick); else {walking=null;document.getElementById('walk').textContent='Simulate walk';} };
+  walking=requestAnimationFrame(tick);
+}
+
+function stopGps(){ if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;document.getElementById('gps').textContent='Use my GPS';} }
+function gps(){
+  if(gpsWatch!==null){stopGps();return;}
+  if(!navigator.geolocation){toast('GPS is not available in this browser');return;}
+  gpsWatch=navigator.geolocation.watchPosition(p=>{const at=[p.coords.longitude,p.coords.latitude];moveTo(at);map.easeTo({center:at});},
+    ()=>{toast('Location blocked. Open the page over http://localhost or allow location.');stopGps();},{enableHighAccuracy:true});
+  document.getElementById('gps').textContent='Stop GPS'; toast('Following your real location');
+}
+
+// ---- safe zone countdown ----
+let zoneR=1100; let end=Date.now()+((2*24+14)*3600+0)*1000;
+function tickZone(){
+  const s=Math.max(0,Math.floor((end-Date.now())/1000)); const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  document.getElementById('timer').textContent=`${d}d ${h}h ${m}m left`;
+  zoneR=Math.max(700,zoneR-0.6); const src=map.getSource('zone'); if(src) src.setData(circle(CENTER,zoneR));
+}
+
+map.on('load',()=>{
+  restyle();
+  map.addSource('zone',{type:'geojson',data:circle(CENTER,zoneR)});
+  map.addLayer({id:'zone-fill',type:'fill',source:'zone',paint:{'fill-color':'#FFA250','fill-opacity':0.08}});
+  map.addLayer({id:'zone-line',type:'line',source:'zone',paint:{'line-color':'#FF8A1F','line-width':4,'line-dasharray':[2,1.5]}});
+  map.addSource('fences',{type:'geojson',data:{type:'FeatureCollection',features:CAFES.map(c=>circle(c.at,GEOFENCE_M))}});
+  map.addLayer({id:'fences',type:'fill',source:'fences',paint:{'fill-color':'#38C173','fill-opacity':0.15}});
+  map.addSource('trail',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[]}}});
+  map.addLayer({id:'trail',type:'line',source:'trail',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FF8A1F','line-width':6,'line-opacity':0.9}});
+  addPins(); moveTo(START); trail=[START];
+  setInterval(tickZone,200); tickZone();
+});
+
+document.getElementById('walk').addEventListener('click',simulate);
+function restart(){
+  if(walking){cancelAnimationFrame(walking);walking=null;} document.getElementById('walk').textContent='Simulate walk'; stopGps();
+  visited.clear(); crates.splice(0).forEach(m=>m.remove()); document.querySelectorAll('.pin.done').forEach(p=>p.classList.remove('done'));
+  document.getElementById('sheet').classList.remove('open'); trail=[START]; const src=map.getSource('trail'); if(src) src.setData({type:'Feature',geometry:{type:'LineString',coordinates:trail}});
+  if(player) player.setLngLat(START); zoneR=1100; end=Date.now()+((2*24+14)*3600)*1000; updateCard();
+  map.flyTo({center:CENTER,zoom:15.6,pitch:58,bearing:-18}); document.getElementById('view').textContent='2D view'; toast('Mission restarted, 0 of 3');
+}
+document.getElementById('restart').addEventListener('click',restart);
+document.getElementById('again').addEventListener('click',restart);
+
+document.getElementById('gps').addEventListener('click',gps);
+document.getElementById('center').addEventListener('click',()=>map.flyTo({center:CENTER,zoom:15.6,pitch:map.getPitch(),bearing:-18}));
+document.getElementById('view').addEventListener('click',e=>{const p=map.getPitch()>10;map.easeTo({pitch:p?0:58,bearing:p?0:-18});e.target.textContent=p?'3D view':'2D view';});
+document.getElementById('claim').addEventListener('click',()=>{document.getElementById('sheet').classList.remove('open');toast('Reward added: free coffee + 50 pts');});
+document.getElementById('sheetK').style.backgroundImage=`url(${A.k})`;
+}
+</script>
+</body>
+</html>
