@@ -1,11 +1,12 @@
-# Koinz Missions — Live map concept
+# Koinz — حرّر K (Missions prototype)
 
-Interactive prototype for the **Missions & Rewards** product design case (Koinz).
-A real map of Al Muruj, Riyadh (OpenStreetMap data via OpenFreeMap, rendered with MapLibre GL),
-restyled as a game: mission café pins, geofences, a walking trail, airdrop rewards and a shrinking time zone.
+Mobile-first web prototype of the Koinz "Missions & Rewards" concept.
+On desktop it shows inside an iPhone 16 Pro Max frame; on a phone it runs full screen.
 
-- **Simulate walk** — walks real streets to the 3 mission cafés
-- **Restart mission** — resets progress
-- **Use my GPS** — follows your real location (works over https)
+Links:
+- `/?flow=story` — full story: lock-screen notification → "أنا انخطفت" → mission → collect 3 keys → K is freed → reward
+- `/?flow=home` — starts on Home: tap K to collect a key, open the game-style map (a key above every place)
+- `/?flow=map` — the Al Muruj game-style map
+- `/map-demo.html` — the original live-map demo
 
-Concept by Abdullah Alemam. Not an official Koinz product; café positions are sample data.
+Screens, copy (Saudi dialect) and art follow the Figma file. Sounds are synthesized with Web Audio.
