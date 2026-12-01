@@ -45,7 +45,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:4px 0 14px}
 .hdr .ttl{text-align:right;line-height:1.3}.hdr .ttl b{display:block;font-size:15px}.hdr .ttl span{font-size:13px;color:var(--body)}
 .x{width:44px;height:44px;display:grid;place-items:center;margin-left:-10px}
-.toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,10px);background:var(--ink);color:#fff;font:700 14px Cairo;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
+.toast{position:absolute;left:50%;top:64px;transform:translate(-50%,10px);background:var(--ink);color:#fff;font:700 14px Cairo;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* lock screen */
@@ -60,7 +60,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .notif .h b{font:600 15px Poppins;color:rgba(0,0,0,.85)}.notif .h span{color:rgba(0,0,0,.5)}
 .notif .t1{font:700 16px Cairo}.notif .t2{font:400 15px/1.45 Cairo;color:rgba(0,0,0,.85)}
 .appic{width:40px;height:40px;border-radius:10px;background:var(--or) url(assets/k.jpg) center/cover;flex:none}
-.qa{width:100%;display:flex;justify-content:space-between;padding:16px 40px 6px}
+.qa{width:100%;direction:ltr;display:flex;justify-content:space-between;padding:16px 40px 6px}
 .qa i{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.28);display:grid;place-items:center}
 .hint{font:600 13px Cairo;color:rgba(255,255,255,.85);padding-bottom:14px;animation:blinkh 1.6s infinite}
 @keyframes blinkh{50%{opacity:.35}}
@@ -225,12 +225,12 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
     </div>
     <div class="grow"></div>
     <button class="notif" id="notif" aria-label="إشعار من كوينز: أنا انخطفت">
+      <div class="appic"></div>
       <div class="c">
-        <div class="h"><span>الآن</span><b>Koinz</b></div>
+        <div class="h"><b>Koinz</b><span>الآن</span></div>
         <div class="t1">أنا انخطفت!</div>
         <div class="t2">كوينز انحبس في قفص… ساعدني أطلع، خلّص 3 مهام بس قبل لا يخلص الأسبوع.</div>
       </div>
-      <div class="appic"></div>
     </button>
     <div class="qa">
       <i><svg width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M1 1h12v4l-3 5v13H4V10L1 5z" fill="#fff"/></svg></i>
@@ -562,7 +562,7 @@ let mini=null, big=null; const used=new Set();
 function initMini(){
   if(mini||!window.maplibregl) return;
   mini=new maplibregl.Map({container:'mini',style:'https://tiles.openfreemap.org/styles/liberty',center:CENTER,zoom:14.6,pitch:45,bearing:-18,interactive:false,attributionControl:{compact:true}});
-  mini.on('load',()=>restyle(mini));
+  mini.on('load',()=>{restyle(mini);document.querySelectorAll('#mini .maplibregl-compact-show').forEach(e=>e.classList.remove('maplibregl-compact-show'));});
 }
 function pinEl(p){
   const el=document.createElement('div'); el.className='pin'; el.id='pin-'+p.id;
@@ -588,7 +588,7 @@ function openMap(){
   if(big){ setTimeout(()=>big.resize(),50); return; }
   big=new maplibregl.Map({container:'bigmap',style:'https://tiles.openfreemap.org/styles/liberty',center:CENTER,zoom:15.4,pitch:55,bearing:-18,antialias:true,attributionControl:{compact:true}});
   big.on('load',()=>{
-    restyle(big);
+    restyle(big); document.querySelectorAll('#bigmap .maplibregl-compact-show').forEach(e=>e.classList.remove('maplibregl-compact-show'));
     for(const p of PLACES) new maplibregl.Marker({element:pinEl(p),anchor:'bottom'}).setLngLat(p.at).addTo(big);
     const me=document.createElement('div'); me.className='me'; new maplibregl.Marker({element:me}).setLngLat([46.6545,24.7570]).addTo(big);
   });
