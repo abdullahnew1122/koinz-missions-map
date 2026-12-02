@@ -295,7 +295,7 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}  /* الفقرة
       <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>بحث</div>  <!-- بحث -->
       <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>حسابي</div>  <!-- حسابي -->
     </nav>
-    <div class="peek" id="peek" role="button" aria-label="K مخطوف، اضغط"></div>  <!-- قفص Koinz في الركن (بيفتح البوب أب أو يدّي مفتاح) -->
+    <div class="peek" id="peek" role="button" aria-label="Koinz مخطوف، اضغط"></div>  <!-- قفص Koinz في الركن (بيفتح البوب أب أو يدّي مفتاح) -->
     <div class="peek-tip" id="peekTip" hidden>اضغط عليّ = طلب جديد</div>  <!-- رسالة اضغط عليّ -->
     <div class="hi dk"></div>  <!-- خط الهوم -->
     <!-- popup over home -->
@@ -641,7 +641,7 @@ function openSheet(p){  /* بتفتح شيت المطعم */
 }
 $('msClose').addEventListener('click',()=>$('msheet').classList.remove('open'));  /* إلغاء يقفل الشيت */
 $('msOrder').addEventListener('click',()=>{ if(!sheetPlace) return; $('msheet').classList.remove('open'); if(!S.started){ show('intro'); return; } used.add(sheetPlace.id); $('pin-'+sheetPlace.id)?.classList.add('used'); addKey(); });  /* اطلب من هنا → مفتاح جديد */
-function updateMapKeys(){ $('mKeys').textContent=S.done?'K تحرر · خلصت المهمة':`كل مكان عليه مفتاح · ${S.keys} من 3`; }  /* سطر عدد المفاتيح في هيدر الخريطة */
+function updateMapKeys(){ $('mKeys').textContent=S.done?'Koinz تحرر · خلصت المهمة':`كل مكان عليه مفتاح · ${S.keys} من 3`; }  /* سطر عدد المفاتيح في هيدر الخريطة */
 function openMap(){  /* بتفتح شاشة الخريطة */
   updateMapKeys(); $('msheet').classList.remove('open');  /* نحدث العدد ونقفل الشيت */
   if(!window.maplibregl){ toast('الخريطة تحتاج إنترنت'); return; }  /* لو مفيش إنترنت */
