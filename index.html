@@ -74,8 +74,13 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 
 /* home */
 #home{background:#fff}
-.h-head{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:6px 16px}
-.h-head .loc{text-align:right;line-height:1.25}.h-head .loc small{font-size:12px}.h-head .loc b{display:block;font-size:17px}
+.h-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(180deg,#FFE3C2,#FFF8F0)}
+.hloc{display:flex;align-items:center;gap:8px}.hloc .loc{line-height:1.3}.hloc .loc small{font-size:13px;color:#3A3A3C}.hloc .loc b{display:flex;align-items:center;gap:5px;font-size:18px}
+.hact{display:flex;align-items:center;gap:10px}.bal{display:flex;align-items:center;gap:7px;background:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06)}.hsr{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #ECECEE;display:grid;place-items:center}
+.xrow{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}.xrow b{font-size:19px;font-weight:800}.vt{display:flex;gap:2px;padding:3px;border:1px solid #ECECEE;border-radius:12px}.vt i{display:grid;place-items:center;padding:5px 10px;border-radius:9px}.vt i.on{background:#FFF1DF}
+.chips{display:flex;gap:8px;padding:0 16px 4px;overflow:hidden}.chips span{display:flex;align-items:center;gap:6px;flex:none;padding:8px 14px;border-radius:14px;background:#F6F6F7;border:1px solid #EEEEF0;font-size:13px;font-weight:600}.chips span.on{background:#FFF4E8;border-color:#FFB877}
+.rc2{margin:12px 16px 6px}.rc2 .img{position:relative;height:150px;border-radius:16px;background:center/cover}.rc2 .rt{position:absolute;bottom:10px;inset-inline-end:10px;display:flex;align-items:center;gap:4px;background:#fff;border-radius:12px;padding:4px 10px;font-size:13px;font-weight:600}
+.rc2 .ri{display:flex;align-items:flex-start;gap:10px;margin-top:10px}.rc2 .lg{width:40px;height:40px;border-radius:50%;background:center/cover;border:2px solid #fff;box-shadow:0 0 0 1px #eee;flex:none}.rc2 .nm{flex:1}.rc2 .nm b{display:block;font-size:17px}.rc2 .nm span{display:flex;align-items:center;gap:6px;color:#6E6E73;font-size:13px}.rc2 em{font-style:normal;color:#929294;font-size:13px}
 .avatar{width:42px;height:42px;border-radius:50%;background:#E7F8EE url(assets/avatar.png) center/cover;flex:none}
 .tgl{display:flex;gap:8px;padding:8px 16px 12px}
 .tgl .on{background:var(--or);color:#fff;border-radius:999px;padding:4px 18px;font:700 15px Cairo}
@@ -272,25 +277,23 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
     <div class="sb"><span class="t num">9:41</span><span class="sbi dk"></span></div>
     <div class="scroll">
       <div class="h-head">
-        <div class="avatar"></div>
-        <div class="loc"><small>الاستلام من:</small><b>المروج، الرياض</b></div>
-        <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5" stroke="#FFA250" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="hloc"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2z" fill="#FF9000"/><circle cx="12" cy="9.5" r="2.8" fill="#fff"/></svg><div class="loc"><small>الاستلام من:</small><b>الرياض <svg width="13" height="8" viewBox="0 0 14 9" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5" stroke="#1C1C1E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div></div>
+        <div class="hact"><div class="bal"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" fill="#1C1C1E"/><rect x="14" y="10.5" width="7" height="4" rx="1.5" fill="#fff"/><circle cx="16.5" cy="12.5" r="1" fill="#1C1C1E"/></svg><span>0.0 ر.س</span></div><div class="hsr" aria-label="بحث"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg></div></div>
       </div>
-      <div class="tgl"><span class="off">توصيل</span><span class="on">استلام</span></div>
-      <div class="srch"><div>بحث <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg></div><div>المطبخ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 7h3"/></svg></div></div>
+      <div class="xrow"><b>استكشف المطاعم</b><div class="vt"><i class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FF9000"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></i><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></i></div></div>
+      <div class="chips"><span class="on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 7h3"/></svg>الكل</span><span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" fill="#2E9E5B"/><circle cx="12" cy="12" r="3" fill="#BFF0D2"/></svg>يقبل الكاش باك</span></div>
       <div class="mapcard" id="mapcard" role="button" aria-label="افتح الخريطة">
         <div class="mini" id="mini"></div>
         <div class="ov"><div><b>افتح الخريطة</b><span>شوف أماكن الاستلام اللي قريبة منك</span></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div>
       </div>
-      <div class="band">مطاعمك المفضلة</div>
-      <div class="rcard"><div class="img"></div><b>أول فيجان</b><p>برجر، وجبات سريعة، مياه</p><p>13 دقيقة بالسيارة • جاهز خلال 10-15 دقيقة</p></div>
+      <div class="rc2"><div class="img" style="background-image:url(assets/rom.jpg)"><span class="rt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFB800"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.6 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg>4.6</span></div><div class="ri"><div class="lg" style="background-image:url(assets/rom.jpg)"></div><div class="nm"><b>الرومانسية</b><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#929294" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11zm2.2 0h9.6l-1.2-3.4a.5.5 0 0 0-.5-.3h-6.2a.5.5 0 0 0-.5.3z"/></svg>4 دقايق</span></div><em>131 متابع</em></div></div>
+      <div class="rc2"><div class="img" style="background-image:url(assets/allvegan.jpg)"><span class="rt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFB800"><path d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.6 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg>3.7</span></div><div class="ri"><div class="lg" style="background-image:url(assets/allvegan.jpg)"></div><div class="nm"><b>أول فيجان</b><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#929294" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11h.5a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1h-1a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11zm2.2 0h9.6l-1.2-3.4a.5.5 0 0 0-.5-.3h-6.2a.5.5 0 0 0-.5.3z"/></svg>7 دقايق</span></div><em>236 متابع</em></div></div>
       <div style="height:90px"></div>
     </div>
     <nav class="nav">
-      <div class="act"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFA250" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 7h3"/></svg>اطلب</div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>لك</div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>استكشف</div>
-      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>المزيد</div>
+      <div class="act"><svg width="26" height="26" viewBox="0 0 24 24" fill="#FF9C49"><path d="M10.6 3.6a2 2 0 0 1 2.8 0l7 6.6c.4.4.6.9.6 1.5V19a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2v-7.3c0-.6.2-1.1.6-1.5z"/></svg>الرئيسية</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>بحث</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#929294" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>حسابي</div>
     </nav>
     <div class="peek" id="peek" role="button" aria-label="K مخطوف، اضغط"></div>
     <div class="peek-tip" id="peekTip" hidden>اضغط عليّ = طلب جديد</div>
