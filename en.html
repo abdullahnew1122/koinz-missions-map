@@ -375,7 +375,7 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
       <div class="rw">
         <div class="gi"><svg width="34" height="34" viewBox="0 0 24 24" fill="#FF8A3D"><path d="M3 9h18v5H3zM5 14h14v7H5z"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z" fill="none" stroke="#FF8A3D" stroke-width="2"/><path d="M11 9h2v12h-2z" fill="#FFF4E0"/></svg></div>
         <b>Congrats! You won a gift</b>
-        <p>[Gift name] — it’s in your wallet</p>
+        <p>[Gift name] — waiting in your Gift Inbox</p>
         <button class="btn" id="claim">Claim your gift</button>
         <button class="link" data-go="home">Back to home</button>
       </div>
@@ -590,7 +590,7 @@ function showWin(){
   const step=()=>{ctx.clearRect(0,0,W,H); for(const p of P){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr; if(p.y>H+20){p.y=-20;p.x=Math.random()*W;p.vy=1+Math.random()*2;p.vx=(Math.random()-.5)*1.5;} ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();} confRAF=requestAnimationFrame(step);};
   step();
 }
-$('claim').addEventListener('click',()=>{ toast('The gift was added to your wallet'); setTimeout(()=>show('home'),900); });
+$('claim').addEventListener('click',()=>{ toast('Your gift is in your Gift Inbox'); setTimeout(()=>show('home'),900); });
 
 /* ---------------- maps (game-styled, from the Al Muruj demo) ---------------- */
 const CENTER=[46.6560,24.7560];
