@@ -91,13 +91,13 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .rcard{margin:16px}
 .rcard .img{height:164px;border-radius:12px;background:url(assets/allvegan.jpg) center/cover}
 .rcard b{display:block;font-size:17px;margin-top:10px}.rcard p{margin:2px 0;color:var(--body);font-size:14px}
-.nav{display:flex;flex:none;border-top:1px solid var(--line);background:#fff;padding:8px 0 22px}
+.nav{display:flex;flex:none;position:relative;z-index:6;border-top:1px solid var(--line);background:#fff;padding:8px 0 22px}
 .nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute)}
 .nav .act{color:var(--or);font-weight:800}
-.peek{position:absolute;left:-6px;bottom:78px;width:118px;cursor:pointer;z-index:5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.peek{position:absolute;left:-34px;bottom:40px;width:150px;cursor:pointer;z-index:5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
 .peek.hide{display:none}
-.peek-tip{position:absolute;left:4px;bottom:196px;background:var(--ink);color:#fff;font:700 12px Cairo;padding:6px 10px;border-radius:10px;z-index:6;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
-.peek-tip::after{content:"";position:absolute;left:43px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.peek-tip{position:absolute;left:4px;bottom:190px;background:var(--ink);color:#fff;font:700 12px Cairo;padding:6px 10px;border-radius:10px;z-index:6;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+.peek-tip::after{content:"";position:absolute;left:34px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
 @keyframes bob{50%{transform:translateY(-4px)}}
 
 /* popup layer */
@@ -486,7 +486,7 @@ $('skipIntro').addEventListener('click',e=>{ e.stopPropagation(); openApp(); });
 
 /* ---------------- home ---------------- */
 scene($('popScene'),'sad');
-$('peek').innerHTML=`<div class="scene" style="width:118px">${''}</div>`; scene($('peek').firstChild,'sad');
+$('peek').innerHTML=`<div class="scene" style="width:150px">${''}</div>`; scene($('peek').firstChild,'sad');
 function onHome(){
   $('peek').classList.toggle('hide',S.done);
   $('peekTip').hidden=!(S.started&&!S.done&&S.keys<3);
