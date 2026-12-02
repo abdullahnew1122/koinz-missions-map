@@ -529,10 +529,12 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function startRelease(){
   if(S.busy) return; S.busy=true;
   show('release'); const R=$('release'); R.classList.remove('hot');
-  scene($('relScene'),'sad'); const kw=$('relScene').querySelector('.kw');
+  scene($('relScene'),'sad'); const kw=$('relScene').querySelector('.kw'); kw.style.opacity=0;
   $('tray').innerHTML=[0,1,2].map(i=>`<div id="TK${i}">${KEY}</div>`).join('');
   $('relCopy').className='copy'; $('relCopy').innerHTML='';
-  await wait(700);
+  // K drops into the cage
+  await wait(400); kw.style.opacity=1; kw.animate([{transform:'translateY(-260px)'},{transform:'translateY(0)',offset:.75},{transform:'translateY(-10px)'},{transform:'none'}],{duration:650,easing:'ease-in'}); await wait(480); SFX.boom(); buzz(60);
+  await wait(500);
   const lines=[['المفتاح الأول!','1 من 3'],['المفتاح الثاني!','2 من 3'],['والثالث!','3 من 3']];
   for(let i=0;i<3;i++){ await flyKey(i); const c=$('relCopy'); c.innerHTML=`<b>${lines[i][0]}</b><span>${lines[i][1]}</span>`; c.classList.remove('pop-in'); void c.offsetWidth; c.classList.add('pop-in'); await wait(900); }
   // tension
