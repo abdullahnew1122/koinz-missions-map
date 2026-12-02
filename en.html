@@ -185,7 +185,7 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
 /* win */
 #win{background:linear-gradient(180deg,#FFB86E,#FF7F2E);align-items:center}
 #win canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.vch{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:#FFF1DF;color:#1C1C1E;font-weight:700;font-size:16px}.vch svg{flex:none}
+.vch{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:#FFF1DF;color:#1C1C1E;font-weight:700;font-size:16px}.vch svg{flex:none}.vch.sm{display:flex;width:fit-content;font-size:13px;padding:4px 10px;border-radius:8px;gap:6px;margin-top:6px}#pVch{margin:0 auto 4px}
 #win .wc{position:relative;z-index:2;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px 60px}
 .rw{width:100%;background:#fff;border-radius:24px;padding:22px 20px 14px;text-align:center;box-shadow:0 12px 30px rgba(128,51,0,.25);animation:up .5s .5s both cubic-bezier(.2,1.2,.4,1)}
 @keyframes up{from{opacity:0;transform:translateY(120px)}}
@@ -318,7 +318,7 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
       <div class="steps">
         <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg></div><div><b>Order from a café you haven’t tried</b><span>Any café that’s new to you on Koinz</span></div></div>
         <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="8" r="4.5"/><path d="M12.8 11.2 4 20M6.5 17.5l2 2M8.5 15.5l2 2"/></svg></div><div><b>Every order gives you a key</b><span>Each key opens one of the three locks</span></div></div>
-        <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="5" rx="1"/><path d="M5 14v6h14v-6M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z"/></svg></div><div><b>The third one frees Koinz</b><span>and you get your gift right away</span></div></div>
+        <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="5" rx="1"/><path d="M5 14v6h14v-6M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z"/></svg></div><div><b>The third one frees Koinz</b><span>and you get your gift right away</span><div class="vch sm"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z" fill="#FF9000"/><path d="M9 7.5v9" stroke="#FFF1DF" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>SAR 100 voucher</span></div></div></div>
       </div>
       <div class="grow"></div>
       <button class="btn" id="startMission">Let’s go</button>
@@ -336,6 +336,7 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
       <div class="chip" id="pChip">0 of 3 keys</div>
       <h2 class="tt" id="pTitle"></h2>
       <p class="ds" id="pBody"></p>
+      <div class="vch sm" id="pVch" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z" fill="#FF9000"/><path d="M9 7.5v9" stroke="#FFF1DF" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>SAR 100 voucher</span></div>
       <button class="dlink" id="pDetails">Mission details</button>
       <div class="grow"></div>
       <div id="pActions">
@@ -352,7 +353,7 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}
       <div class="steps">
         <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg></div><div><b>Order from a café you haven’t tried</b><span>Any café that’s new to you on Koinz</span></div></div>
         <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="8" r="4.5"/><path d="M12.8 11.2 4 20M6.5 17.5l2 2M8.5 15.5l2 2"/></svg></div><div><b>Every order gives you a key</b><span>Each key opens one of the three locks</span></div></div>
-        <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="5" rx="1"/><path d="M5 14v6h14v-6M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z"/></svg></div><div><b>The third one frees Koinz</b><span>and you get your gift right away</span></div></div>
+        <div class="step"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B35A00" stroke-width="2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="5" rx="1"/><path d="M5 14v6h14v-6M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9z"/></svg></div><div><b>The third one frees Koinz</b><span>and you get your gift right away</span><div class="vch sm"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z" fill="#FF9000"/><path d="M9 7.5v9" stroke="#FFF1DF" stroke-width="1.6" stroke-dasharray="2 2"/></svg><span>SAR 100 voucher</span></div></div></div>
       </div>
     </div>
     <div class="hi dk"></div>
@@ -513,7 +514,7 @@ let justGot=-1;
 function renderProgress(){
   const n=S.keys, c=COPY[n];
   $('keys').innerHTML=[0,1,2].map(i=>`<div class="${i<n?'got':''} ${i===n?'cur':''} ${i===justGot?'pop':''}">${keyH(i<n)}</div>`).join('');
-  $('pChip').textContent=`${n} of 3 keys`; $('pTitle').textContent=c[0]; $('pBody').textContent=c[1]; $('pDays').textContent=c[2];
+  $('pChip').textContent=`${n} of 3 keys`; $('pTitle').textContent=c[0]; $('pBody').textContent=c[1]; $('pVch').hidden=n!==2; $('pDays').textContent=c[2];
   $('pActions').style.visibility=n===3?'hidden':'visible'; $('pDetails').style.visibility=n===3?'hidden':'visible';
   if(justGot>=0){ SFX.chime(); buzz(40); if(n===3){ setTimeout(()=>$('keys').classList.add('glow'),500); setTimeout(()=>{ buzz([30,40,30]); startRelease(); },1700);} }
   justGot=-1; $('keys').classList.remove('glow');
