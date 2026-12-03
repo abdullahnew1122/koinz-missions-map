@@ -165,8 +165,8 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}  /* الفقرة
 @keyframes look{0%,12%{transform:none}18%,34%{transform:translate(-6px,1px)}40%,56%{transform:translate(6px,1px)}62%,78%{transform:translate(2px,-5px)}84%,100%{transform:none}}  /* حركة العينين */
 
 /* release */
-#release{background:radial-gradient(120% 70% at 50% 40%,#3A2416,#140D08 70%);color:#fff;align-items:center;transition:background .6s}  /* خلفية شاشة الفك (بني غامق) */
-#release.hot{background:radial-gradient(120% 70% at 50% 40%,#A24D12,#2A1208 72%)}  /* الخلفية بتسخن وتحمر وقت العد */
+#release{background:radial-gradient(circle at 50% 40%,rgba(255,122,26,.45) 0,rgba(255,122,26,.18) 28%,rgba(255,122,26,0) 48%),#161414;color:#fff;align-items:center;transition:background .6s}  /* خلفية شاشة الفك: غامقة وتوهج برتقالي ورا القفص */
+#release.hot{background:radial-gradient(circle at 50% 40%,rgba(255,122,26,.75) 0,rgba(255,122,26,.3) 32%,rgba(255,122,26,0) 58%),#161414}  /* التوهج بيقوى وقت العد */
 #release .stagec{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding-bottom:60px}  /* ترتيب عناصر الشاشة */
 #release .scene{width:290px}  /* حجم القفص في الشاشة دي */
 .tray{display:flex;gap:28px;height:70px;align-items:center}  /* صف المفاتيح تحت القفص */
@@ -183,7 +183,7 @@ p.ds{margin:0;color:var(--body);font-size:15px;line-height:1.6}  /* الفقرة
 @keyframes jump{0%{transform:translateY(20px) scale(.9)}50%{transform:translateY(-26px) scale(1.15)}100%{transform:none}}  /* حركة النط */
 
 /* win */
-#win{background:linear-gradient(180deg,#FFB86E,#FF7F2E);align-items:center}  /* خلفية شاشة الهدية البرتقالي */
+#win{background:radial-gradient(circle at 50% 30%,rgba(255,122,26,.45) 0,rgba(255,122,26,.18) 26%,rgba(255,122,26,0) 46%),#161414;align-items:center}  /* خلفية شاشة الهدية: غامقة وتوهج برتقالي ورا Koinz */
 #win canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}  /* الكونفيتي */
 .vch{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:#FFF1DF;color:#1C1C1E;font-weight:700;font-size:16px}.vch svg{flex:none}.vch.sm{display:flex;width:fit-content;font-size:13px;padding:4px 10px;border-radius:8px;gap:6px;margin-top:6px}#pVch{margin:2px auto 4px}#pVch[hidden]{display:none}  /* شريحة «فاوتشر بقيمة 100 ريال» بأيقونة الكوبون */
 #win .wc{position:relative;z-index:2;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 24px 60px}  /* ترتيب محتوى شاشة الهدية */
