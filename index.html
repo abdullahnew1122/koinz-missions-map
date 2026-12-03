@@ -99,7 +99,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .nav{display:flex;flex:none;position:relative;z-index:6;border-top:1px solid var(--line);background:#fff;padding:8px 0 22px}  /* البار اللي تحت (الرئيسية/بحث/حسابي) */
 .nav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute)}  /* كل تاب في البار */
 .nav .act{color:var(--or);font-weight:800}  /* التاب المختار برتقالي */
-.peek{position:absolute;left:-28px;bottom:58px;width:130px;cursor:pointer;z-index:5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}  /* قفص Koinz الصغير في الركن تحت */
+.peek{position:absolute;left:-28px;bottom:58px;width:130px;cursor:pointer;z-index:5;filter:drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 0 12px rgba(255,255,255,.7)) drop-shadow(0 6px 10px rgba(0,0,0,.18))}  /* قفص Koinz الصغير في الركن تحت */
 .peek.hide{display:none}  /* إخفاء القفص بعد ما Koinz يتحرر */
 .peek-tip{position:absolute;left:4px;bottom:186px;background:var(--ink);color:#fff;font:700 12px "Noto Kufi Arabic";padding:6px 10px;border-radius:10px;z-index:6;white-space:nowrap;animation:bob 1.6s ease-in-out infinite}  /* رسالة «اضغط عليّ = طلب جديد» فوق القفص */
 .peek-tip::after{content:"";position:absolute;left:30px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}  /* السهم الصغير تحت الرسالة */
